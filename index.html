@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design Studio</title>
+<meta property="og:title" content="Design Studio">
+<meta property="og:description" content="比较能操作的页面，选一版，再改细节。免费在线体验 13 个场景。">
+<meta property="og:image" content="https://tomorrow-wksp.github.io/images/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/lgl.svg">
+<link rel="stylesheet" href="gallery/pages.css">
+</head>
+<body>
+<header><div class="wrap row"><div class="brand"><img src="assets/lgl.svg" width="34" height="34" alt="">Design Studio</div><a href="gallery/cases.html">设计案例</a><a id="gallery" href="gallery/index.html">组件图鉴 ↗</a><a href="https://github.com/lgl127498/frontend-design-spec" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button class="primary" id="installSkill" aria-haspopup="dialog">安装 Skill</button></div></header>
+<main class="wrap">
+<div class="intro row"><div><h1>选一版，再改细节</h1><p>用内置样例试设计。切换模板会重置演示进度。</p></div>
+<div class="row actions"><button id="share">复制链接</button><button id="art" aria-haspopup="dialog">分享图片</button><button id="export">导出 HTML</button><button id="bundle">三文件 ZIP</button><button id="use" class="primary">引用方案 ↗</button></div></div>
+<section class="advisor" aria-label="需求推荐">
+<form id="suggest" autocomplete="off">
+<label for="brief">你想设计什么？</label>
+<div class="entry"><textarea id="brief" rows="1" maxlength="600" spellcheck="false" placeholder="例如，手机上预约瑜伽课，想要温暖、轻盈的风格" aria-describedby="privacy"></textarea><button type="submit" class="primary" id="recommend">推荐方案</button></div>
+<div class="presets"><span>试一试</span><button type="button" data-brief="运营团队用电脑看销售额趋势与排名，蓝色，数字对齐">销售分析</button><button type="button" data-brief="手机上预约瑜伽课，选日期和时段，暖色卡片">课程预约</button><button type="button" data-brief="在手机上展示摄影作品集，黑白极简，衬线标题">摄影作品集</button><button type="button" data-brief="手机预约羽毛球场，先选场地再选两个连续时段，显示总价">订球场</button><button type="button" data-brief="运营团队查看各门店近30天的退款率排名">退款率</button><button type="button" data-brief="手机跑鞋商品详情，选鞋码和颜色，缺码时可订阅到货通知">选跑鞋</button><button type="button" data-brief="图书馆自助借还书，扫码后展示借阅期限和续借按钮">借还书</button><span id="privacy">仅在本页匹配，分享不含需求原文</span></div>
+</form>
+<p id="issue" role="alert"></p>
+<div id="advice" hidden>
+<div class="row"><strong id="scenario" role="status"></strong><button id="dismiss" type="button">清除推荐</button></div>
+<p id="intent"></p><p id="structure"></p>
+<div id="parts"></div>
+<div class="why-row"><a id="jump" href="#preview">查看预览 ↓</a><details id="why"><summary>查看选择理由与验收建议</summary><div id="rationale"></div><p id="guard"></p></details></div>
+</div>
+</section>
+<div id="message" role="status"></div><input id="manual" readonly aria-label="手动复制链接" hidden>
+<div class="layout">
+<aside aria-label="方案设置">
+<button id="reset">恢复推荐</button><div id="controls"></div>
+<div class="details"><strong id="name"></strong><p id="note"></p><p id="cost"></p></div>
+</aside>
+<section class="canvas" aria-label="模板预览">
+<div class="bar row"><span id="recipe"></span><div class="row"><button id="compareDesigns">对比方案</button><button id="wide" aria-pressed="true">自适应</button><button id="phone" aria-pressed="false">手机</button></div></div>
+<p id="sampleNote" hidden></p>
+<label id="pathPicker" class="variation" hidden>预约流程<select id="pathMode"><option value="single">单页</option><option value="steps">三页 · 选择、核对、回执</option></select></label>
+<label class="variation">组件样式<select id="variant"></select></label>
+<details class="drawer" id="localEditor"><summary>只改一个区域</summary>
+<div class="fields" id="localFields"></div>
+<p>局部选择会随方案 JSON 保存。选择「跟随风格」可单独还原，其他区域与操作进度保持不变。</p>
+<div class="row"><button id="undoLocal" disabled>撤销局部修改</button><button id="redoLocal" disabled>重做</button></div></details>
+<details class="drawer" id="reference"><summary>从参考截图提取配色</summary>
+<p>选择一张页面截图，在本机分析主色和视觉密度。图片不会上传，也不会写入方案。</p>
+<label>参考图<input type="file" id="referenceFile" accept="image/png,image/jpeg,image/webp"></label>
+<p id="referenceInfo" role="status"></p>
+<div id="referencePreview" hidden><div id="sampleColors"></div><div id="pickedRoles"></div>
+<div class="row"><button id="stageReference">填入 CSS 并查看差异</button><button id="clearReference">清除分析</button></div>
+<p>将替换 CSS 输入框草稿。点击「应用变量」才会修改页面，风格需另选。</p></div></details>
+<details class="drawer" id="projectStyle"><summary>沿用项目 CSS 变量</summary>
+<label for="themeSource">粘贴单一主题的变量声明</label>
+<textarea id="themeSource" rows="3" maxlength="16000" placeholder=":root { --primary: #3446bd; --on-primary: #ffffff; --radius: 12px; }"></textarea>
+<p>颜色支持 --bg、--surface、--ink、--muted、--accent、--on 的六位色值。尺寸支持 --radius、--gap、--size、--body-size 的整数 px。只读取常量，原文不执行、不分享。</p>
+<div class="row"><button id="readTheme">查看差异</button><button id="applyTheme" disabled>应用变量</button><button id="undoTheme" disabled>撤销套用</button><button id="resetPalette">恢复预设配色</button></div>
+<p id="diff" role="status"></p><p id="contrast"></p></details>
+<details class="drawer" id="system"><summary>设计参数与 CSS</summary>
+<div id="tokens"></div><div id="parameters" class="fields"></div>
+<p>手动值优先于风格默认值。小屏标题和局部组件保留尺寸限制。分享链接只带预设，完整参数请用 JSON。</p>
+<div class="row"><button id="resetTokens">恢复参数</button><button id="saveCss">下载 CSS</button></div></details>
+<details class="drawer" id="copyEditor"><summary>编辑文案</summary>
+<div class="fields"><label>品牌名<input id="brandText" maxlength="32" placeholder="沿用场景品牌"></label><label>主标题<input id="headlineText" maxlength="60" placeholder="沿用默认标题"></label>
+<label class="span">补充说明<textarea rows="2" id="introText" maxlength="160" placeholder="写一句介绍或操作提示"></textarea></label></div>
+<div class="row"><p>导出和指令包含文案，分享链接不含文案。</p><button id="clearCopy">恢复文案</button></div></details>
+<div id="stage"><iframe id="preview" title="页面方案交互预览" sandbox="allow-scripts"></iframe></div>
+</section>
+</div>
+<details class="drawer project" id="audit"><summary>交付前检查 <span role="status" id="auditState">尚未运行</span></summary>
+<p>用两份独立演示检查布局、按钮和关键操作，不影响当前预览。修改设计后请重新检查。</p>
+<button id="runAudit">运行检查</button>
+<ul id="auditReport"></ul>
+<p>仅覆盖内置样例的指定步骤。请另外核对需求原文、视觉效果、键盘操作、权限与真实业务数据。</p>
+</details>
+<details class="drawer project" id="engineering"><summary>工程接入 · React / Vue / Tailwind</summary>
+<p>下载当前方案的 React 和 Vue 预览组件、独立样式、Tailwind 主题及说明。完整交互使用隔离的 HTML 预览，球场方案另附原生时段选择器。含页面文案与当前参数。</p>
+<button id="exportCode">下载工程接入包</button></details>
+<details class="drawer project" id="project"><summary>保存与恢复方案</summary>
+<p>保存配色、字体、设备、场景、组件样式与自定义文案。文件不含需求原文、操作进度和推荐理由。</p>
+<div class="row"><button id="saveProject">下载方案 JSON</button><button id="openProject">导入方案</button><button id="undoProject" disabled>撤销导入</button></div>
+<input type="file" hidden id="projectFile" accept=".json,application/json">
+</details>
+</main>
+<dialog id="compareDialog" aria-labelledby="compareTitle">
+<div class="row"><h2 id="compareTitle" tabindex="-1" autofocus>比较设计方案</h2><div class="row compareTools"><a href="https://github.com/lgl127498/frontend-design-spec" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button data-install>安装 Skill</button><button id="closeCompare">去编辑</button></div></div>
+<p id="compareNote"></p>
+<div class="row shareRow"><a class="caseLink" href="gallery/cases.html">修改案例 →</a><button id="shareCompare">复制对比链接</button></div>
+<p id="compareStatus" role="status"></p><input hidden id="compareManual" readonly aria-label="手动复制对比链接">
+<div id="boardTabs" aria-label="切换设计方案"></div>
+<div id="boards"></div></dialog>
+<dialog id="artDialog" aria-labelledby="artTitle">
+<div class="row"><h2 id="artTitle">分享图片</h2><button id="closeArt">关闭</button></div>
+<p>使用当前设计与初始演示数据。图片包含手动样式，不含需求原文和操作进度。</p>
+<label class="variation">图片类型<select id="artMode"><option value="card">方案卡片 · 3∶4</option><option value="page">整页效果图 · 2 倍</option></select></label>
+<label class="row" id="consent"><input type="checkbox" id="artCopy">包含自定义文案</label>
+<div class="row"><p id="artStatus" role="status"></p><button id="saveArt" class="primary" disabled>下载 PNG</button></div>
+<img id="artPreview" alt="待保存图片预览" hidden></dialog>
+<dialog id="panel" aria-labelledby="dialogTitle"><div class="row"><h2 id="dialogTitle">引用这套方案</h2><button id="close" aria-label="关闭">关闭 ×</button></div>
+<div class="row modes"><button id="full" aria-pressed="true">新建页面</button><button id="edit" aria-pressed="false">修改现有页面</button></div>
+<p id="notice" hidden>指令包含你输入的需求，复制前请核对内容。</p>
+<div class="formatRow"><label for="promptFormat">提示词格式</label>
+<select id="promptFormat"><option value="plain">通用 AI</option><option value="dollar">Skill · $</option><option value="slash">Skill · /</option></select></div>
+<p id="formatHint"></p>
+<p class="start">需要在项目里直接调用？<button data-install>安装 Skill</button></p>
+<textarea id="prompt" readonly aria-label="方案提示词" rows="10"></textarea>
+<div class="row"><span id="status" role="status"></span><button class="primary" id="copy">复制指令</button></div></dialog>
+<script src="gallery/page-kit.js"></script><script src="gallery/page-templates.js"></script><script src="gallery/catalog.js"></script><script src="gallery/recommend.js"></script><script src="gallery/handoff.js"></script><script src="gallery/audit.js"></script><script src="gallery/reference.js"></script><script src="gallery/engineering.js"></script><script src="gallery/setup.js"></script><script src="gallery/prompt-format.js"></script><script src="gallery/artwork.js"></script><script src="gallery/pages.js"></script>
+</body></html>
