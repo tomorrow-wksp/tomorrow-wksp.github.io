@@ -4,4 +4,4 @@
 
 This repository serves the public site for [Frontend Design Spec](https://github.com/lgl127498/frontend-design-spec). The homepage opens the component gallery. Shared design links still open the editor or the comparison they reference.
 
-Built from [the published gallery](https://github.com/lgl127498/frontend-design-spec/tree/517a743ee7f70805bd7a9111d27809417f573c8d) under the [MIT license](LICENSE).
+Built from [the published gallery](https://github.com/lgl127498/frontend-design-spec/tree/5a3119d17e482d6eb68c0894ed3a4db87f211029) under the [MIT license](LICENSE).
