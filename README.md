@@ -4,4 +4,4 @@
 
 This repository serves the public site for [Frontend Design Spec](https://github.com/lgl127498/frontend-design-spec). The homepage features six live motion examples with prompts. Shared design links still open the editor or the comparison they reference.
 
-Built from [the published gallery](https://github.com/lgl127498/frontend-design-spec/tree/76d0558f14aa76b5359770d57f9353537ca587b1) under the [MIT license](LICENSE).
+Built from [the published gallery](https://github.com/lgl127498/frontend-design-spec/tree/ab1b9461c2ce5cc6eda065cdbba341b4adf84760) under the [MIT license](LICENSE).
